@@ -1,0 +1,380 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Depp Society member or visitor profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "FanClubApplication": {
+      "title": "FanClubApplication",
+      "description": "Private fan club registration and membership agreement record.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": { "type": "string", "maxLength": 80 },
+        "lastName": { "type": "string", "maxLength": 80 },
+        "sex": {
+          "type": "string",
+          "enum": ["Male", "Female", "Prefer Not to Say"]
+        },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "homeAddress": { "type": "string", "maxLength": 250 },
+        "city": { "type": "string", "maxLength": 100 },
+        "provinceState": { "type": "string", "maxLength": 100 },
+        "country": { "type": "string", "maxLength": 100 },
+        "contactNumber": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "purpose": { "type": "string", "maxLength": 2000 },
+        "hasPhoto": { "type": "boolean" },
+        "photoFileName": { "type": "string", "maxLength": 160 },
+        "membershipFee": { "type": "number" },
+        "recurringAmount": { "type": "number" },
+        "billingFrequency": { "type": "string", "maxLength": 40 },
+        "nextRenewalDate": { "type": "string", "maxLength": 40 },
+        "autoRenewConsent": { "type": "boolean" },
+        "charityPledgeAmount": { "type": "number" },
+        "charityRecipient": { "type": "string", "maxLength": 200 },
+        "charityDisclosureAccepted": { "type": "boolean" },
+        "applicantSignature": { "type": "string", "maxLength": 160 },
+        "applicantSignedAt": { "type": "string", "maxLength": 50 },
+        "managementSignature": { "type": "string", "maxLength": 160 },
+        "managementSignedAt": { "type": "string", "maxLength": 50 },
+        "termsAccepted": { "type": "boolean" },
+        "cancellationRequested": { "type": "boolean" },
+        "cancellationReason": { "type": "string", "maxLength": 500 },
+        "status": {
+          "type": "string",
+          "enum": ["pending_review", "approved", "rejected", "info_requested", "cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode",
+        "ownerUid",
+        "firstName",
+        "lastName",
+        "sex",
+        "dateOfBirth",
+        "homeAddress",
+        "city",
+        "provinceState",
+        "country",
+        "contactNumber",
+        "email",
+        "purpose",
+        "hasPhoto",
+        "membershipFee",
+        "recurringAmount",
+        "billingFrequency",
+        "autoRenewConsent",
+        "charityPledgeAmount",
+        "charityDisclosureAccepted",
+        "applicantSignature",
+        "applicantSignedAt",
+        "termsAccepted",
+        "cancellationRequested",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ApplicantPassportPhoto": {
+      "title": "ApplicantPassportPhoto",
+      "description": "Private 2x2 passport photograph stored separately for strict PII isolation.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png"]
+        },
+        "dataUrl": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "mimeType", "dataUrl", "createdAt", "updatedAt"]
+    },
+    "MeetGreetBooking": {
+      "title": "MeetGreetBooking",
+      "description": "Standard hourly Meet & Greet or Special Event Appearance booking request.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookingType": {
+          "type": "string",
+          "enum": ["standard_hourly", "special_event"]
+        },
+        "campaignId": { "type": "string", "maxLength": 80 },
+        "fullName": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 100 },
+        "preferredDate": { "type": "string", "maxLength": 30 },
+        "preferredTime": { "type": "string", "maxLength": 30 },
+        "hours": { "type": "number" },
+        "hourlyRate": { "type": "number" },
+        "specialEventCategory": { "type": "string", "maxLength": 120 },
+        "totalPrice": { "type": "number" },
+        "isExtendedReview": { "type": "boolean" },
+        "eventLocation": { "type": "string", "maxLength": 200 },
+        "venue": { "type": "string", "maxLength": 200 },
+        "attendees": { "type": "number" },
+        "purpose": { "type": "string", "maxLength": 1500 },
+        "accommodationHotel": { "type": "string", "maxLength": 200 },
+        "accommodationLocation": { "type": "string", "maxLength": 200 },
+        "transportationPlan": { "type": "string", "maxLength": 1000 },
+        "arrivalDeparturePlan": { "type": "string", "maxLength": 1000 },
+        "additionalRequirements": { "type": "string", "maxLength": 1500 },
+        "supportingDocNames": { "type": "array" },
+        "status": {
+          "type": "string",
+          "enum": ["pending_availability", "approved", "declined", "info_requested"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode",
+        "ownerUid",
+        "bookingType",
+        "fullName",
+        "email",
+        "phone",
+        "country",
+        "preferredDate",
+        "preferredTime",
+        "hours",
+        "hourlyRate",
+        "totalPrice",
+        "isExtendedReview",
+        "eventLocation",
+        "venue",
+        "attendees",
+        "purpose",
+        "accommodationHotel",
+        "accommodationLocation",
+        "transportationPlan",
+        "arrivalDeparturePlan",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Merchandise store order with non-card manual verification payment instructions.",
+      "type": "object",
+      "properties": {
+        "orderReference": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 100 },
+        "deliveryAddress": { "type": "string", "maxLength": 400 },
+        "billingAddress": { "type": "string", "maxLength": 400 },
+        "shippingPreference": {
+          "type": "string",
+          "enum": ["standard_insured", "express_courier", "white_glove_art"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["paypal", "cash_app", "chime", "international_wire", "local_bank_transfer"]
+        },
+        "paymentReference": { "type": "string", "maxLength": 80 },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "items": { "type": "array" },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["awaiting_verification", "verified", "rejected"]
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["pending_payment", "processing", "shipped", "delivered", "cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderReference",
+        "ownerUid",
+        "customerName",
+        "email",
+        "phone",
+        "country",
+        "deliveryAddress",
+        "shippingPreference",
+        "paymentMethod",
+        "paymentReference",
+        "subtotal",
+        "shippingFee",
+        "taxAmount",
+        "totalAmount",
+        "items",
+        "paymentStatus",
+        "orderStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support or general contact inquiry.",
+      "type": "object",
+      "properties": {
+        "ticketReference": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 3000 },
+        "status": {
+          "type": "string",
+          "enum": ["open", "in_review", "resolved"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ticketReference",
+        "ownerUid",
+        "name",
+        "email",
+        "category",
+        "subject",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "QV-configurable public rates, membership disclosures, benefits, and seasonal campaigns.",
+      "type": "object",
+      "properties": {
+        "membershipInitialFee": { "type": "number" },
+        "recurringAmount": { "type": "number" },
+        "recurringConfirmed": { "type": "boolean" },
+        "billingFrequency": { "type": "string", "maxLength": 60 },
+        "hourlyRate": { "type": "number" },
+        "verifiedCharityName": { "type": "string", "maxLength": 200 },
+        "exclusiveBenefits": { "type": "array" },
+        "membershipTerms": { "type": "array" },
+        "activeCampaignOverride": { "type": "string", "maxLength": 80 },
+        "pausedCampaignIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "membershipInitialFee",
+        "recurringAmount",
+        "recurringConfirmed",
+        "billingFrequency",
+        "hourlyRate",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles isolated to owner and admin."
+    },
+    "/fanClubApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/FanClubApplication" },
+      "description": "Private fan club registration applications and agreements."
+    },
+    "/fanClubApplications/{applicationId}/privateMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/ApplicantPassportPhoto" },
+      "description": "Private 2x2 passport photographs isolated from public reads."
+    },
+    "/meetGreetBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/MeetGreetBooking" },
+      "description": "Meet & Greet hourly and Special Event Appearance requests."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Merchandise orders awaiting or verified through manual payment check."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support and contact tickets."
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "QV-managed public pricing, benefits, terms, and seasonal campaign settings."
+    }
+  }
+}
